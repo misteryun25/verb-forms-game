@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-o
 button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 button.go{background:var(--or);color:#2a1d12}
 button:disabled{opacity:.6;cursor:default}
-section[hidden]{display:none}
+section[hidden],[hidden]{display:none!important}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
 .sub{color:var(--soft);margin:0 0 16px}
 .card{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
@@ -79,6 +79,29 @@ input.wrong{border-color:var(--bad);background:light-dark(#fde6e1,#3a1a14)}
 .tiles button.sel{background:var(--yel);color:#2a1d12}
 .tiles button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
 .tiles button.shake{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ww{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.ww .card{padding:16px 18px}
+.ww h3{margin:0 0 6px;font:800 24px/1.1 'Baloo 2','Noto Sans TC'}
+.tl{position:relative;height:46px;margin:12px 0 6px}
+.tl .long{position:absolute;left:4%;right:4%;top:16px;height:16px;border-radius:99px;background:var(--or)}
+.tl .hitp{position:absolute;left:58%;top:0;width:8px;height:46px;background:var(--teal);border-radius:3px}
+.tl .lab{position:absolute;font-size:13px;font-weight:700;top:-2px}
+.ex{font:600 18px/1.45 'Baloo 2','Noto Sans TC';margin:4px 0}
+.ex b{color:var(--teal)}.ex i{font-style:normal;color:var(--orD);font-weight:800}
+.act{border-radius:18px;padding:12px 16px;margin-bottom:14px;color:#fff;background:#7b1e2b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.act h3{margin:0;font-size:22px}.act .heart{color:#ffb3a6}
+.sent{font:700 clamp(22px,4vw,30px)/1.35 'Baloo 2','Noto Sans TC';margin:8px 0 16px}
+.sent .blank{display:inline-block;min-width:3em;border-bottom:4px solid var(--or);text-align:center;color:var(--orD)}
+.sent .hint{color:var(--soft);font-size:.75em}
+.prompt{font:700 20px 'Baloo 2';color:var(--soft);margin-bottom:10px}
+.ch{display:grid;gap:10px}
+.ch button{text-align:left;font:700 20px/1.35 'Baloo 2','Noto Sans TC';padding:10px 16px;min-height:56px}
+.ch button.right,.opts2 button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ch button.wrong,.opts2 button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opts2 button{font:800 24px 'Baloo 2';min-height:60px}
+.inl{display:inline-block;width:8.5em;font-size:22px;padding:4px 10px;vertical-align:baseline}
+@media(max-width:760px){.ww{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px}
 @media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.hero{order:-1}.hero svg{max-height:180px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}td.m{display:none}th.m{display:none}}
 @media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}table{font-size:15px}td.f{font-size:17px}td,th{padding:6px 5px}}
@@ -128,6 +151,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
   <button data-t="flash">閃卡</button>
   <button data-t="type">打字闖關</button>
   <button data-t="match">三態配對</button>
+  <button data-t="ww">While / When 劇場</button>
  </div>
 </nav>
 
@@ -167,6 +191,24 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px
   <div class="tiles" id="mGrid"></div>
   <p class="fb" id="mFb"></p>
  </section>
+ <section id="ww" hidden>
+  <h2>While / When 劇場</h2>
+  <p class="sub">課本 Unit 4 A trip to the theatre：過去進行式 + 過去式。一個「正在進行」的長動作，被一個「突然發生」的短動作打斷。</p>
+  <div class="ww">
+   <div class="card"><h3>While + was/were + V-ing</h3>
+    <div class="tl" aria-hidden="true"><div class="long"></div><div class="hitp"></div><span class="lab" style="left:6%">正在進行（長）</span><span class="lab" style="left:61%">突然發生（短）</span></div>
+    <p class="ex"><b>While</b> he <i>was watching</i> the play, his phone <b>rang</b>.</p>
+    <p class="ex">His phone <b>rang</b> <b>while</b> he <i>was watching</i> the play.</p></div>
+   <div class="card"><h3>When + V-ed（過去式）</h3>
+    <div class="tl" aria-hidden="true"><div class="long"></div><div class="hitp"></div><span class="lab" style="left:6%">正在進行（長）</span><span class="lab" style="left:61%">突然發生（短）</span></div>
+    <p class="ex"><b>When</b> the curtain <b>went</b> up, the actor <i>was walking</i> on stage.</p>
+    <p class="ex">The actor <i>was walking</i> on stage <b>when</b> the curtain <b>went</b> up.</p></div>
+  </div>
+  <p class="sub" style="margin-top:-4px">小提醒：While / When 放在句首時，中間要加逗號；放在句子中間就不用。</p>
+  <div class="card" id="wCard"></div>
+  <details class="teacher" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">教師專區：全部題目與答案</summary>
+   <div class="row" style="margin:8px 0"><button id="wCopy">複製題目與答案</button><span id="wMsg" class="sub" style="margin:0"></span></div><ol id="wList" class="en"></ol></details>
+ </section>
 </div></main>
 <footer>收錄國中常用的不規則動詞。按「聽」可以聽英文發音（視裝置而定）。</footer>
 
@@ -192,9 +234,9 @@ const pool=()=>{const p=V.filter(v=>grp==='all'||v[0]===grp||(grp==='star'&&!don
 /* groups + tabs */
 const drawGroups=()=>{$('groups').innerHTML='範圍：'+GROUPS.map(g=>`<button data-g="${g[0]}" class="${g[0]===grp?'on':''}">${g[1]}</button>`).join('');$('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;drawGroups();refresh()})};
 const tabs=[...document.querySelectorAll('#tabs button')];
-const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['table','flash','type','match'].forEach(id=>$(id).hidden=id!==t);if(t!=='match')stopTimer();refresh()};
+const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['table','flash','type','match','ww'].forEach(id=>$(id).hidden=id!==t);$('groups').hidden=t==='ww';if(t!=='match')stopTimer();refresh()};
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
-const refresh=()=>{if(tab==='table')drawTable();if(tab==='flash')newFlash();if(tab==='type')newType();if(tab==='match')newMatch()};
+const refresh=()=>{if(tab==='table')drawTable();if(tab==='flash')newFlash();if(tab==='type')newType();if(tab==='match')newMatch();if(tab==='ww')newWW()};
 
 /* table */
 const hide={1:false,2:false,3:false};
@@ -259,6 +301,42 @@ const pick=n=>{if(mLock)return;const i=mSel.indexOf(n);if(i>=0){mSel.splice(i,1)
  else{mMiss++;$('mMiss').textContent=`選錯：${mMiss} 次`;mLock=true;mSel.forEach(x=>$('mGrid').querySelector(`[data-n="${x}"]`).classList.add('shake'));$('mFb').className='fb bad';$('mFb').textContent='這三張不是同一個動詞的三態，再試一次！';
   setTimeout(()=>{mSel=[];mLock=false;drawMatch()},900)}};
 $('mNew').onclick=newMatch;
+
+/* while / when theatre */
+const W1=[["___ the curtain went up, the actor was walking on stage.","When"],["___ the actor was talking, the phone rang.","While"],["The girl was eating ice cream ___ the play started.","when"],["The curtain went up ___ the girl was eating ice cream.","while"],["___ we were watching the play, the lights went out.","While"],["Dad dropped his phone ___ he was trying to turn it off.","while"],["The actor was putting on his make-up ___ the director called him.","when"],["___ she was reading the script, her cat jumped on the table.","While"],["We were finding our seats ___ the music started.","when"],["___ the boy took a photo, the actor was reading the script.","When"],["The lights went off ___ the actors were singing.","while"],["___ the audience arrived, they were cleaning the stage.","When"]];
+const W2=[["While he ___ (watch) the play, his phone rang.","was watching","watched","is watching"],["When the curtain ___ (go) up, everyone was quiet.","went","was going","goes"],["The actors were singing when the lights ___ (go) out.","went","were going","go"],["While we ___ (find) our seats, the music started.","were finding","found","was finding"],["She ___ (put) on her costume when her friend called.","was putting","put","were putting"],["When the actor ___ (fall) on the stage, the audience was laughing.","fell","was falling","falls"],["While the children ___ (clap), the curtain came down.","were clapping","clapped","was clapping"],["I was eating popcorn when my mom ___ (arrive).","arrived","was arriving","arrive"],["While Ali ___ (read) the script, he fell asleep.","was reading","read","were reading"],["The audience ___ (wait) when the actors arrived.","was waiting","waited","were wait"],["When the phone ___ (ring), Dad was watching the play.","rang","was ringing","rings"],["They ___ (practise) their lines when the teacher came in.","were practising","practised","was practising"]];
+const W3=[["the actor / read the script / the boy / take a photo","While the actor was reading the script, the boy took a photo.","While the actor reading the script, the boy took a photo.","When the actor was reading the script, the boy taking a photo."],["the curtain / go up / the woman / repair the lights","When the curtain went up, the woman was repairing the lights.","When the curtain was go up, the woman repaired the lights.","When the curtain went up, the woman repairing the lights."],["she / find the costumes / we / put on make-up","She found the costumes while we were putting on make-up.","She was find the costumes while we were putting on make-up.","She found the costumes while we putting on make-up."],["they / clean the stage / the audience / arrive","They were cleaning the stage when the audience arrived.","They were clean the stage when the audience arrived.","They cleaning the stage when the audience was arrive."],["I / watch the play / my phone / ring","While I was watching the play, my phone rang.","While I was watch the play, my phone rang.","While I watching the play, my phone was ring."],["the lights / go out / the actors / sing","When the lights went out, the actors were singing.","When the lights were go out, the actors sang.","When the lights went out, the actors singing."]];
+const W4=[["When the curtain {1} (go) up, the actor {2} (walk) on stage.","went","was walking"],["While Mia {1} (eat) ice cream, the play {2} (start).","was eating","started"],["The lights {1} (go) out while we {2} (watch) the play.","went","were watching"],["While the actors {1} (practise), the director {2} (arrive).","were practising","arrived"],["Dad {1} (drop) his phone while he {2} (try) to turn it off.","dropped","was trying"],["When I {1} (see) the actor, he {2} (put) on make-up.","saw","was putting"]];
+const ACTS=[["第一幕","選 While 或 When"],["第二幕","選出正確的動詞形態"],["第三幕","看提示，選出正確的句子"],["最終幕","自己打出兩個動詞"]];
+let WQ,wi,ws,wh,wwrong,wans;
+const newWW=()=>{WQ=[...shuf(W1).slice(0,4).map(x=>({a:0,x})),...shuf(W2).slice(0,4).map(x=>({a:1,x})),...shuf(W3).slice(0,4).map(x=>({a:2,x})),...shuf(W4).slice(0,4).map(x=>({a:3,x}))];wi=0;ws=0;wh=5;wwrong=[];drawWW()};
+const blankS=s=>esc(s).replace('___','<span class="blank">&nbsp;</span>').replace(/\(([a-z ]+)\)/g,'<span class="hint">($1)</span>');
+const ansText=q=>q.a===0?q.x[0].replace('___',q.x[1]):q.a===1?q.x[0].replace('___',q.x[1]).replace(/ \([a-z ]+\)/,''):q.a===2?q.x[1]:q.x[0].replace('{1}',q.x[1]).replace('{2}',q.x[2]).replace(/ \([a-z ]+\)/g,'');
+const drawWW=()=>{const c=$('wCard');wans=false;
+ if(wh<=0||wi>=WQ.length){const st=ws>=15?3:ws>=12?2:ws>=8?1:0;
+  c.innerHTML=`<div class="result"><div class="sub" style="margin:0">${wh<=0?'愛心用完，表演暫停！':'謝幕！表演成功'}・收集魚乾</div><div class="big">${ws} / ${WQ.length}</div><div style="font-size:40px;color:var(--orD)">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><button class="go" id="wAgain">再演一場（題目會換）</button>${wwrong.length?`<p style="font-weight:700;margin-top:16px">正確句子再念一次：</p><ul class="review en">${wwrong.map(q=>`<li>${esc(ansText(q))}</li>`).join('')}</ul>`:''}</div>`;
+  $('wAgain').onclick=newWW;return}
+ const q=WQ[wi],act=ACTS[q.a];
+ let body='';
+ if(q.a===0)body=`<div class="sent en">${blankS(q.x[0])}</div><div class="opts2">${['While','When','while','when'].filter(o=>q.x[0].startsWith('___')?/^[A-Z]/.test(o):/^[a-z]/.test(o)).map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>`;
+ if(q.a===1)body=`<div class="sent en">${blankS(q.x[0])}</div><div class="opts2">${shuf(q.x.slice(1)).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ if(q.a===2)body=`<div class="prompt en">( ${esc(q.x[0])} )</div><div class="ch">${shuf(q.x.slice(1)).map(o=>`<button class="en" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ if(q.a===3)body=`<form id="wForm"><div class="sent en">${esc(q.x[0]).replace('{1}','<input type="text" class="inl" id="w1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第一格">').replace('{2}','<input type="text" class="inl" id="w2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第二格">').replace(/\(([a-z ]+)\)/g,'<span class="hint">($1)</span>')}</div><button class="go" id="wGo">送出</button></form>`;
+ c.innerHTML=`<div class="act"><div><h3>${act[0]}・第 ${wi%4+1} / 4 題</h3><div style="font-size:15px">${act[1]}</div></div><div class="hud"><span>${[0,1,2,3,4].map(i=>`<span class="heart ${i<wh?'':'off'}">♥</span>`).join('')}</span><span>魚乾 ${ws}</span></div></div>
+ <div class="bar"><i style="width:${wi/WQ.length*100}%"></i></div>${body}<p class="fb" id="wFb"></p><div id="wNext"></div>`;
+ if(q.a<3)c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(wans)return;const right=q.a===2?q.x[1]:q.x[1];const ok=b.dataset.o===right;
+  c.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});finishW(ok)});
+ else{$('w1').focus();$('wForm').onsubmit=e=>{e.preventDefault();if(wans)return;const n=v=>v.trim().toLowerCase().replace(/\s+/g,' ');const a=n($('w1').value)===q.x[1],b=n($('w2').value)===q.x[2];
+  $('w1').classList.add(a?'right':'wrong');$('w2').classList.add(b?'right':'wrong');$('w1').disabled=$('w2').disabled=true;$('wGo').disabled=true;finishW(a&&b)}}};
+const WHYW=["While 後面接 was/were + V-ing（長動作）；When 後面接過去式（短動作）。","正在進行的長動作用 was/were + V-ing，突然發生的短動作用過去式。","While 那半句用 was/were + V-ing，另一半用過去式；When 那半句用過去式。","長動作 was/were + V-ing，短動作用過去式。"];
+const finishW=ok=>{wans=true;const q=WQ[wi];if(ok)ws++;else{wh--;wwrong.push(q)}
+ const fb=$('wFb');fb.className='fb '+(ok?'ok':'bad');fb.textContent=(ok?'答對了！觀眾在鼓掌！':'少一顆愛心！正確句子：'+ansText(q)+'。')+(ok?'':' '+WHYW[q.a]);
+ if(ok)speak(ansText(q));
+ const last=wi===WQ.length-1||wh<=0;$('wNext').innerHTML=`<button class="go" id="wNx">${last?'看結果':wi%4===3?'下一幕':'下一題'}</button>`;$('wNx').onclick=()=>{wi++;drawWW()};$('wNx').focus()};
+const allW=[...W1.map(x=>({a:0,x})),...W2.map(x=>({a:1,x})),...W3.map(x=>({a:2,x})),...W4.map(x=>({a:3,x}))];
+const qText=q=>q.a===0?q.x[0]:q.a===1?q.x[0]+'  ('+shuf(q.x.slice(1)).join(' / ')+')':q.a===2?'Write a sentence with while or when: ('+q.x[0]+')':q.x[0].replace('{1}','____').replace('{2}','____');
+$('wList').innerHTML=allW.map(q=>`<li>${esc(qText(q))}<br><b>${esc(ansText(q))}</b></li>`).join('');
+$('wCopy').onclick=async()=>{const t="While / When 練習題\n\n"+allW.map((q,i)=>`${i+1}. ${qText(q)}`).join("\n")+"\n\n答案：\n"+allW.map((q,i)=>`${i+1}. ${ansText(q)}`).join("\n");try{await navigator.clipboard.writeText(t);$('wMsg').textContent="已複製，可貼到 Word 或 Google 文件。"}catch(e){$('wMsg').textContent="這個瀏覽器不能自動複製，請直接選取題目。"}};
 
 drawGroups();drawTable();
 }
