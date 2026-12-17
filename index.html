@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動詞三態練習場</title>
+<meta name="claude:search" content="A practice page for English irregular verb forms (base form, past tense, past participle), grouped by pattern AAA, ABB, ABC and ABA. Students study a table with hide-and-reveal columns, flip flashcards, take a typing challenge with hearts and fish, and play a three-card matching game. Orange cat-themed design with Chinese meanings and instructions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4e2,#1d1a16);--panel:light-dark(#ffffff,#2a2520);--ink:light-dark(#2a1d12,#fbeedd);--soft:light-dark(#7a5e45,#c9b39b);
+--or:#f2891d;--orD:light-dark(#c4610a,#ffb35c);--teal:light-dark(#0f6e72,#5fd0c9);--tealBg:light-dark(#d7f0ee,#16393a);
+--yel:#ffd23f;--ok:light-dark(#1d8a4b,#5fe08f);--bad:light-dark(#c8371e,#ff7a63);--line:light-dark(#2a1d12,#fbeedd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans TC','Baloo 2',sans-serif;overflow-x:clip}
+.en{font-family:'Baloo 2','Noto Sans TC',sans-serif}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--or);color:#2a1d12}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:900}
+header p{margin:0;font-size:18px;font-weight:500;max-width:34em}
+.pats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.pat{background:#fff7ea;border:3px solid #2a1d12;border-radius:16px;padding:8px 14px;color:#2a1d12}
+.pat b{font:800 22px/1.1 'Baloo 2';display:block}
+.pat span{font-size:15px}
+.hero svg{width:100%;max-height:320px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav button{flex:none}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.go{background:var(--or);color:#2a1d12}
+button:disabled{opacity:.6;cursor:default}
+section[hidden]{display:none}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 16px}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:6px 6px 0 var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{margin-bottom:12px}
+.chips button{min-height:40px;padding:4px 14px;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{text-align:left;font-size:14px;color:var(--soft);padding:8px 10px;border-bottom:3px solid var(--line)}
+td{padding:6px 10px;border-bottom:1px solid light-dark(#ead9c2,#3d352d)}
+td.f{font:700 21px 'Baloo 2'}
+td.f.hid{cursor:pointer}
+td.f.hid span{background:var(--tealBg);color:transparent;border-radius:8px;padding:0 10px;user-select:none}
+td .g{font:800 12px 'Baloo 2';background:var(--yel);color:#2a1d12;border-radius:6px;padding:1px 6px}
+td button{min-height:40px;padding:2px 10px;border-width:2px;font-size:15px}
+tr.done td.f{color:var(--ok)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--soft);margin-bottom:8px}
+.bar{height:14px;background:var(--tealBg);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;background:var(--panel)}
+.flash .w{font:800 clamp(44px,9vw,72px)/1 'Baloo 2'}
+.flash .m{font-size:20px;font-weight:700;color:var(--soft)}
+.flash .ans{font:800 clamp(26px,5vw,40px)/1.2 'Baloo 2';color:var(--teal)}
+.flash .hint{font-size:15px;color:var(--soft)}
+.q{font:800 clamp(34px,7vw,56px)/1.05 'Baloo 2'}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.fields label{font-weight:700;font-size:15px;color:var(--soft);display:block;margin-bottom:4px}
+input[type=text]{font:700 24px 'Baloo 2',sans-serif;padding:8px 14px;border:3px solid var(--line);border-radius:14px;width:100%;background:var(--panel);color:var(--ink)}
+input.right{border-color:var(--ok);background:light-dark(#e3f6ea,#153523)}
+input.wrong{border-color:var(--bad);background:light-dark(#fde6e1,#3a1a14)}
+.fb{min-height:1.6em;font-weight:700;margin-top:10px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hud{display:flex;gap:14px;font-weight:800;font-size:18px}
+.heart{color:var(--bad)}.heart.off{opacity:.25}
+.result{text-align:center}
+.big{font:800 clamp(56px,12vw,96px)/1 'Baloo 2';color:var(--orD)}
+.review{text-align:left;margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles button{min-height:78px;font:800 clamp(18px,3.6vw,26px)/1.1 'Baloo 2';border-radius:18px}
+.tiles button.sel{background:var(--yel);color:#2a1d12}
+.tiles button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.tiles button.shake{background:var(--bad);color:#fff;border-color:var(--bad)}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:20px 16px 40px}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.hero{order:-1}.hero svg{max-height:180px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}td.m{display:none}th.m{display:none}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}table{font-size:15px}td.f{font-size:17px}td,th{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>動詞三態練習場</h1>
+   <p>原形、過去式、過去分詞一起背！照「長相」分成四組，背起來更快。先看表，再用閃卡、打字闖關和配對遊戲練到熟。</p>
+   <div class="pats">
+    <div class="pat"><b>AAA 三個一樣</b><span class="en">cut – cut – cut</span></div>
+    <div class="pat"><b>ABB 後兩個一樣</b><span class="en">buy – bought – bought</span></div>
+    <div class="pat"><b>ABC 三個都不同</b><span class="en">go – went – gone</span></div>
+    <div class="pat"><b>ABA 頭尾一樣</b><span class="en">come – came – come</span></div>
+   </div>
+  </div>
+  <div class="hero" aria-hidden="true">
+   <svg viewBox="0 0 320 290">
+    <ellipse cx="160" cy="276" rx="130" ry="12" fill="#2a1d12" opacity=".18"/>
+    <g transform="rotate(-6 90 90)"><rect x="20" y="40" width="130" height="80" rx="16" fill="#fff7ea" stroke="#2a1d12" stroke-width="5"/><text x="85" y="92" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="38" fill="#2a1d12">go</text></g>
+    <g><rect x="110" y="22" width="130" height="80" rx="16" fill="#ffd23f" stroke="#2a1d12" stroke-width="5"/><text x="175" y="74" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="38" fill="#2a1d12">went</text></g>
+    <g transform="rotate(7 250 90)"><rect x="190" y="50" width="120" height="80" rx="16" fill="#d7f0ee" stroke="#2a1d12" stroke-width="5"/><text x="250" y="102" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="38" fill="#0f6e72">gone</text></g>
+    <path d="M236 262 q50 -10 44 -60 q-4 -22 14 -26" fill="none" stroke="#2a1d12" stroke-width="16" stroke-linecap="round"/>
+    <path d="M236 262 q50 -10 44 -60 q-4 -22 14 -26" fill="none" stroke="#f7a440" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="184" cy="232" rx="66" ry="42" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/>
+    <path d="M104 190 L112 144 L136 170Z M180 170 L200 144 L204 190Z" fill="#f7a440" stroke="#2a1d12" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="154" cy="202" r="52" fill="#f7a440" stroke="#2a1d12" stroke-width="5"/>
+    <path d="M140 160 q14 8 28 0 M144 172 q10 5 20 0" stroke="#c4610a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="136" cy="200" r="7" fill="#2a1d12"/><circle cx="172" cy="200" r="7" fill="#2a1d12"/>
+    <circle cx="138" cy="197" r="2.4" fill="#fff"/><circle cx="174" cy="197" r="2.4" fill="#fff"/>
+    <path d="M150 214 L158 214 L154 220Z" fill="#e0607e"/>
+    <path d="M154 220 q-6 8 -14 4 M154 220 q6 8 14 4" stroke="#2a1d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M116 216 l-26 -4 M116 224 l-24 6 M192 216 l26 -4 M192 224 l24 6" stroke="#2a1d12" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="132" cy="268" rx="16" ry="10" fill="#fbd3a0" stroke="#2a1d12" stroke-width="4"/>
+    <ellipse cx="190" cy="270" rx="16" ry="10" fill="#fbd3a0" stroke="#2a1d12" stroke-width="4"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="練習區">
+ <div class="wrap" id="tabs">
+  <button data-t="table" class="on">三態表背誦</button>
+  <button data-t="flash">閃卡</button>
+  <button data-t="type">打字闖關</button>
+  <button data-t="match">三態配對</button>
+ </div>
+</nav>
+
+<main class="band"><div class="wrap">
+ <div class="row chips" id="groups" aria-label="選擇範圍"></div>
+
+ <section id="table">
+  <h2>三態表背誦</h2>
+  <p class="sub">遮住一欄自己背，點一下灰色格子就能看答案。背熟的打勾，打勾的字會變綠色。</p>
+  <div class="row" style="margin-bottom:12px">
+   <button id="hideB">遮住原形</button><button id="hideP">遮住過去式</button><button id="hidePP">遮住過去分詞</button><button id="showAll" class="go">全部顯示</button>
+   <span class="sub" id="doneCount" style="margin:0"></span>
+  </div>
+  <div class="card scroll"><table><thead><tr><th>組別</th><th>原形</th><th>過去式</th><th>過去分詞</th><th class="m">中文</th><th>聽</th><th>背熟</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="row" style="margin-top:16px"><button id="copyT">複製三態表（可貼到 Word 印出）</button><span id="copyMsg" class="sub" style="margin:0"></span></div>
+ </section>
+
+ <section id="flash" hidden>
+  <h2>閃卡</h2>
+  <p class="sub">看原形和中文，先在心裡唸出過去式和過去分詞，再點卡片翻面。「再練一次」的字會再出現。</p>
+  <div class="meta"><span id="fProg"></span><span id="fLeft"></span></div>
+  <div class="bar"><i id="fBar"></i></div>
+  <div class="card flash" id="fCard" role="button" tabindex="0"></div>
+  <div class="row" style="margin-top:16px;justify-content:center" id="fBtns"></div>
+ </section>
+
+ <section id="type" hidden>
+  <h2>打字闖關</h2>
+  <p class="sub">10 題，看原形打出過去式和過去分詞。兩格都對才得到魚乾，你有 3 顆愛心。</p>
+  <div class="card" id="tCard"></div>
+ </section>
+
+ <section id="match" hidden>
+  <h2>三態配對</h2>
+  <p class="sub">找出同一個動詞的三張牌（原形、過去式、過去分詞），三張都選對就消掉。看你幾秒全部清完！</p>
+  <div class="meta"><span id="mTime">時間：0 秒</span><span id="mMiss">選錯：0 次</span><button id="mNew" class="go">換一組</button></div>
+  <div class="tiles" id="mGrid"></div>
+  <p class="fb" id="mFb"></p>
+ </section>
+</div></main>
+<footer>收錄國中常用的不規則動詞。按「聽」可以聽英文發音（視裝置而定）。</footer>
+
+<script>
+{
+const V=[
+["AAA","cut","cut","cut","切"],["AAA","put","put","put","放"],["AAA","hit","hit","hit","打"],["AAA","let","let","let","讓"],["AAA","set","set","set","設定"],["AAA","cost","cost","cost","花費"],["AAA","hurt","hurt","hurt","受傷"],["AAA","shut","shut","shut","關上"],["AAA","read","read","read","閱讀"],
+["ABB","buy","bought","bought","買"],["ABB","bring","brought","brought","帶來"],["ABB","think","thought","thought","想"],["ABB","teach","taught","taught","教"],["ABB","catch","caught","caught","抓"],["ABB","fight","fought","fought","打架"],["ABB","sell","sold","sold","賣"],["ABB","tell","told","told","告訴"],["ABB","find","found","found","找到"],["ABB","have","had","had","有"],["ABB","make","made","made","做"],["ABB","hear","heard","heard","聽到"],["ABB","say","said","said","說"],["ABB","pay","paid","paid","付錢"],["ABB","leave","left","left","離開"],["ABB","feel","felt","felt","感覺"],["ABB","keep","kept","kept","保持"],["ABB","sleep","slept","slept","睡覺"],["ABB","meet","met","met","遇見"],["ABB","send","sent","sent","寄"],["ABB","spend","spent","spent","花（時間、錢）"],["ABB","build","built","built","建造"],["ABB","lose","lost","lost","遺失"],["ABB","sit","sat","sat","坐"],["ABB","stand","stood","stood","站"],["ABB","win","won","won","贏"],["ABB","get","got","got/gotten","得到"],
+["ABC","be","was/were","been","是"],["ABC","do","did","done","做"],["ABC","go","went","gone","去"],["ABC","see","saw","seen","看見"],["ABC","eat","ate","eaten","吃"],["ABC","take","took","taken","拿"],["ABC","give","gave","given","給"],["ABC","write","wrote","written","寫"],["ABC","drive","drove","driven","開車"],["ABC","ride","rode","ridden","騎"],["ABC","speak","spoke","spoken","說（語言）"],["ABC","break","broke","broken","打破"],["ABC","choose","chose","chosen","選擇"],["ABC","forget","forgot","forgotten","忘記"],["ABC","begin","began","begun","開始"],["ABC","drink","drank","drunk","喝"],["ABC","sing","sang","sung","唱歌"],["ABC","swim","swam","swum","游泳"],["ABC","know","knew","known","知道"],["ABC","grow","grew","grown","生長"],["ABC","throw","threw","thrown","丟"],["ABC","fly","flew","flown","飛"],["ABC","draw","drew","drawn","畫"],["ABC","wear","wore","worn","穿"],["ABC","fall","fell","fallen","落下"],["ABC","wake","woke","woken","醒來"],
+["ABA","come","came","come","來"],["ABA","become","became","become","變成"],["ABA","run","ran","run","跑"]
+];
+const GROUPS=[["all","全部"],["AAA","AAA"],["ABB","ABB"],["ABC","ABC"],["ABA","ABA"],["star","沒打勾的"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const say=v=>speak(`${v[1]}, ${v[2].replace('/',', ')}, ${v[3].replace('/',', ')}`);
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('verb3-done')||'[]'))}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('verb3-done',JSON.stringify([...done]))}catch(e){}};
+let grp='all',tab='table';
+const pool=()=>{const p=V.filter(v=>grp==='all'||v[0]===grp||(grp==='star'&&!done.has(v[1])));return p.length?p:V};
+
+/* groups + tabs */
+const drawGroups=()=>{$('groups').innerHTML='範圍：'+GROUPS.map(g=>`<button data-g="${g[0]}" class="${g[0]===grp?'on':''}">${g[1]}</button>`).join('');$('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;drawGroups();refresh()})};
+const tabs=[...document.querySelectorAll('#tabs button')];
+const show=t=>{tab=t;tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));['table','flash','type','match'].forEach(id=>$(id).hidden=id!==t);if(t!=='match')stopTimer();refresh()};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+const refresh=()=>{if(tab==='table')drawTable();if(tab==='flash')newFlash();if(tab==='type')newType();if(tab==='match')newMatch()};
+
+/* table */
+const hide={1:false,2:false,3:false};
+const drawTable=()=>{const p=pool();$('tbody').innerHTML=p.map(v=>`<tr class="${done.has(v[1])?'done':''}"><td><span class="g">${v[0]}</span></td>${[1,2,3].map(i=>`<td class="f en ${hide[i]?'hid':''}" data-i="${i}"><span>${esc(v[i])}</span></td>`).join('')}<td class="m">${esc(v[4])}</td><td><button data-say="${esc(v[1])}" aria-label="聽 ${esc(v[1])}">🔊</button></td><td><button data-done="${esc(v[1])}" aria-pressed="${done.has(v[1])}">${done.has(v[1])?'✓':'○'}</button></td></tr>`).join('');
+ $('doneCount').textContent=`已背熟 ${done.size} / ${V.length}`;
+ $('tbody').querySelectorAll('td.hid').forEach(td=>td.onclick=()=>td.classList.remove('hid'));
+ $('tbody').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(V.find(v=>v[1]===b.dataset.say)));
+ $('tbody').querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=b.dataset.done;done.has(k)?done.delete(k):done.add(k);saveDone();drawTable()});
+ [['hideB',1],['hideP',2],['hidePP',3]].forEach(([id,i])=>$(id).classList.toggle('on',hide[i]))};
+[['hideB',1],['hideP',2],['hidePP',3]].forEach(([id,i])=>$(id).onclick=()=>{hide[i]=!hide[i];drawTable()});
+$('showAll').onclick=()=>{hide[1]=hide[2]=hide[3]=false;drawTable()};
+$('copyT').onclick=async()=>{const t="動詞三態表\n組別\t原形\t過去式\t過去分詞\t中文\n"+V.map(v=>v.join("\t")).join("\n");try{await navigator.clipboard.writeText(t);$('copyMsg').textContent="已複製，貼到 Word 或 Google 文件會變成表格。"}catch(e){$('copyMsg').textContent="這個瀏覽器不能自動複製，請直接選取表格。"}};
+
+/* flashcards */
+let fq=[],fTotal=0,fKnown=0,fOpen=false;
+const newFlash=()=>{fq=shuf(pool());fTotal=fq.length;fKnown=0;drawFlash()};
+const drawFlash=()=>{const c=$('fCard');$('fProg').textContent=`記住了 ${fKnown} / ${fTotal}`;$('fLeft').textContent=`還剩 ${fq.length} 張`;$('fBar').style.width=(fTotal?fKnown/fTotal*100:0)+'%';
+ if(!fq.length){c.innerHTML=`<div class="w">完成！</div><div class="m">這一組全部記住了，Tabi 給你一條魚乾！</div>`;$('fBtns').innerHTML=`<button class="go" id="fAgain">再練一次</button>`;$('fAgain').onclick=newFlash;return}
+ const v=fq[0];fOpen=false;
+ c.innerHTML=`<div class="hint">${v[0]} 組</div><div class="w en">${esc(v[1])}</div><div class="m">${esc(v[4])}</div><div class="hint">點卡片翻面</div>`;
+ $('fBtns').innerHTML=`<button id="fSay">🔊 聽</button>`;$('fSay').onclick=()=>say(v)};
+const flip=()=>{if(!fq.length||fOpen)return;fOpen=true;const v=fq[0];
+ $('fCard').innerHTML=`<div class="hint">${v[0]} 組・${esc(v[4])}</div><div class="w en">${esc(v[1])}</div><div class="ans en">${esc(v[2])} ・ ${esc(v[3])}</div>`;
+ $('fBtns').innerHTML=`<button id="fSay">🔊 聽</button><button id="fNo">再練一次</button><button class="go" id="fYes">記住了</button>`;
+ $('fSay').onclick=()=>say(v);$('fNo').onclick=()=>{fq.push(fq.shift());drawFlash()};$('fYes').onclick=()=>{fq.shift();fKnown++;drawFlash()};$('fYes').focus();say(v)};
+$('fCard').onclick=flip;$('fCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+
+/* typing challenge */
+let T,ti,ts,th,twrong,tdone;
+const okAns=(inp,ans)=>{const a=inp.trim().toLowerCase().replace(/\s+/g,'');return ans.split('/').includes(a)||a===ans.replace(/\s/g,'')};
+const newType=()=>{T=shuf(pool()).slice(0,10);ti=0;ts=0;th=3;twrong=[];drawType()};
+const drawType=()=>{const c=$('tCard');tdone=false;
+ if(th<=0||ti>=T.length){const stars=ts>=9?3:ts>=7?2:ts>=5?1:0;
+  c.innerHTML=`<div class="result"><div class="sub" style="margin:0">${th<=0?'愛心用完了':'闖關完成'}・收集魚乾</div><div class="big">${ts} / ${T.length}</div><div style="font-size:40px;color:var(--orD)">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><button class="go" id="tAgain">再挑戰一次</button>${twrong.length?`<p style="font-weight:700;margin-top:16px">把這些再背一次：</p><ul class="review en">${twrong.map(v=>`<li>${esc(v[1])} – ${esc(v[2])} – ${esc(v[3])}（${esc(v[4])}）</li>`).join('')}</ul>`:''}</div>`;
+  $('tAgain').onclick=newType;return}
+ const v=T[ti];
+ c.innerHTML=`<div class="meta"><span>第 ${ti+1} / ${T.length} 題・${v[0]} 組</span><span class="hud"><span>${[0,1,2].map(i=>`<span class="heart ${i<th?'':'off'}">♥</span>`).join('')}</span><span>魚乾 ${ts}</span></span></div><div class="bar"><i style="width:${ti/T.length*100}%"></i></div>
+ <div class="row"><div class="q en">${esc(v[1])}</div><span style="font-size:20px;font-weight:700;color:var(--soft)">${esc(v[4])}</span></div>
+ <form id="tForm"><div class="fields"><div><label for="tP">過去式</label><input type="text" id="tP" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label for="tPP">過去分詞</label><input type="text" id="tPP" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div><button class="go" id="tGo">送出</button></form>
+ <p class="fb" id="tFb"></p>`;
+ $('tP').focus();
+ $('tForm').onsubmit=e=>{e.preventDefault();if(tdone){ti++;drawType();return}
+  const a=okAns($('tP').value,v[2]),b=okAns($('tPP').value,v[3]);tdone=true;
+  $('tP').classList.add(a?'right':'wrong');$('tPP').classList.add(b?'right':'wrong');$('tP').disabled=$('tPP').disabled=true;
+  if(a&&b){ts++}else{th--;twrong.push(v)}
+  const fb=$('tFb');fb.className='fb '+(a&&b?'ok':'bad');fb.textContent=(a&&b?'全對！拿到一條魚乾。':'少一顆愛心！')+` ${v[1]} – ${v[2]} – ${v[3]}`;
+  say(v);$('tGo').textContent=th<=0||ti===T.length-1?'看結果':'下一題';$('tGo').focus()}};
+
+/* match */
+let M,mSel,mDone,mMiss,mSec,mT=null,mLock=false;
+const stopTimer=()=>{if(mT){clearInterval(mT);mT=null}};
+const newMatch=()=>{stopTimer();const ps=shuf(pool().filter(v=>!(v[1]===v[2]&&v[2]===v[3])));const src=(ps.length>=4?ps:shuf(V.filter(v=>v[0]!=='AAA'))).slice(0,4);
+ M=shuf(src.flatMap(v=>[1,2,3].map(i=>({k:v[1],t:v[i],i}))));mSel=[];mDone=new Set();mMiss=0;mSec=0;$('mFb').textContent='';$('mTime').textContent='時間：0 秒';$('mMiss').textContent='選錯：0 次';
+ mT=setInterval(()=>{mSec++;$('mTime').textContent=`時間：${mSec} 秒`},1000);drawMatch()};
+const drawMatch=()=>{$('mGrid').innerHTML=M.map((c,n)=>`<button class="en ${mDone.has(c.k)?'done':mSel.includes(n)?'sel':''}" data-n="${n}" ${mDone.has(c.k)?'disabled':''}>${esc(c.t)}</button>`).join('');
+ $('mGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.n))};
+const pick=n=>{if(mLock)return;const i=mSel.indexOf(n);if(i>=0){mSel.splice(i,1);drawMatch();return}mSel.push(n);drawMatch();
+ if(mSel.length<3)return;
+ const cs=mSel.map(x=>M[x]),same=cs.every(c=>c.k===cs[0].k)&&new Set(cs.map(c=>c.i)).size===3;
+ if(same){const v=V.find(v=>v[1]===cs[0].k);mDone.add(v[1]);mSel=[];$('mFb').className='fb ok';$('mFb').textContent=`配對成功！${v[1]} – ${v[2]} – ${v[3]}（${v[4]}）`;say(v);
+  if(mDone.size===4){stopTimer();$('mFb').textContent=`全部清完！花了 ${mSec} 秒、選錯 ${mMiss} 次。按「換一組」繼續挑戰。`}drawMatch()}
+ else{mMiss++;$('mMiss').textContent=`選錯：${mMiss} 次`;mLock=true;mSel.forEach(x=>$('mGrid').querySelector(`[data-n="${x}"]`).classList.add('shake'));$('mFb').className='fb bad';$('mFb').textContent='這三張不是同一個動詞的三態，再試一次！';
+  setTimeout(()=>{mSel=[];mLock=false;drawMatch()},900)}};
+$('mNew').onclick=newMatch;
+
+drawGroups();drawTable();
+}
+</script>
+</body>
+</html>
